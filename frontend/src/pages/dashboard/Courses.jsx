@@ -11,9 +11,9 @@ function Courses() {
   return (
     <div>
       <PageHeader
-        title="Courses"
-        subtitle={isAdmin() ? 'Manage the course catalog' : 'Find the right course for you'}
-        actions={isAdmin() && <LinkButton to="/dashboard/courses/create"><Icon name="plus" className="h-4 w-4" /> New course</LinkButton>}
+        title="Cours"
+        subtitle={isAdmin() ? 'Gérez le catalogue de cours' : 'Trouvez le cours qui vous correspond'}
+        actions={isAdmin() && <LinkButton to="/dashboard/courses/create"><Icon name="plus" className="h-4 w-4" /> Nouveau cours</LinkButton>}
       />
       <CourseFilterBar {...catalog} />
       <CourseGrid courses={catalog.courses} loading={catalog.loading} linkTo={(c) => `/dashboard/courses/${c.id}`} />

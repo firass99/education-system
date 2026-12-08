@@ -14,7 +14,7 @@ class EnsureRole
         $user?->loadMissing('role');
 
         if (! $user || ! in_array($user->role?->name, $roles, true)) {
-            return response()->json(['message' => 'You do not have permission to perform this action.'], 403);
+            return response()->json(['message' => "Vous n'avez pas l'autorisation d'effectuer cette action."], 403);
         }
 
         return $next($request);

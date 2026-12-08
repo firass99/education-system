@@ -12,27 +12,27 @@ function CourseDetail() {
   const { isAuthenticated } = useAuth();
   const { data: course, loading } = useFetch(() => courseService.getById(id, { public: true, silent: true }), [id]);
 
-  if (loading && !course) return <PageLoader text="Loading course..." />;
+  if (loading && !course) return <PageLoader text="Chargement du cours..." />;
   if (!course) {
-    return <EmptyState title="Course not found" action={<Link to="/courses" className="text-brand-700 hover:underline">Back to courses</Link>} />;
+    return <EmptyState title="Cours introuvable" action={<Link to="/courses" className="text-brand-700 hover:underline">Retour aux cours</Link>} />;
   }
 
   return (
     <div>
-      <Link to="/courses" className="mb-4 inline-block text-sm text-slate-600 hover:text-brand-700">← Back to courses</Link>
+      <Link to="/courses" className="mb-4 inline-block text-sm text-slate-600 hover:text-brand-700">← Retour aux cours</Link>
       <div className="grid gap-6 lg:grid-cols-3">
         <CourseOverview course={course} />
         <Card className="h-fit">
-          <p className="text-sm text-slate-500">Price</p>
+          <p className="text-sm text-slate-500">Prix</p>
           <p className="text-3xl font-bold">{formatPrice(course.price)}</p>
           <div className="mt-4 space-y-3">
             {isAuthenticated ? (
-              <LinkButton to={`/dashboard/courses/${course.id}`} className="w-full">Open in my dashboard</LinkButton>
+              <LinkButton to={`/dashboard/courses/${course.id}`} className="w-full">Ouvrir dans mon tableau de bord</LinkButton>
             ) : (
               <>
-                <LinkButton to="/register" className="w-full">Create account to enroll</LinkButton>
+                <LinkButton to="/register" className="w-full">Créer un compte pour s’inscrire</LinkButton>
                 <p className="text-center text-sm text-slate-600">
-                  Already a student? <Link to="/login" className="font-medium text-brand-700 hover:underline">Sign in</Link>
+                  Déjà inscrit ? <Link to="/login" className="font-medium text-brand-700 hover:underline">Se connecter</Link>
                 </p>
               </>
             )}

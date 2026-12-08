@@ -26,8 +26,8 @@ export function Forbidden() {
   return (
     <div className="py-24 text-center">
       <p className="text-6xl font-bold text-rose-500">403</p>
-      <p className="mt-2 text-slate-600">You do not have permission to view this page.</p>
-      <LinkButton to="/dashboard" className="mt-6">Back to dashboard</LinkButton>
+      <p className="mt-2 text-slate-600">Vous n'avez pas l'autorisation d'accéder à cette page.</p>
+      <LinkButton to="/dashboard" className="mt-6">Retour au tableau de bord</LinkButton>
     </div>
   );
 }

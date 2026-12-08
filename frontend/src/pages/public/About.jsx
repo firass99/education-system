@@ -4,9 +4,9 @@ import Icon from '../../components/icons';
 import { Card, LinkButton } from '../../components/ui';
 
 const values = [
-  { icon: 'cap', title: 'Learner first', text: 'Every screen is designed to help students find, follow and finish courses.' },
-  { icon: 'users', title: 'Family aware', text: 'Parents get visibility into their children\'s learning without needing admin help.' },
-  { icon: 'shield', title: 'Secure by role', text: 'Access is granted by role, so people only see and change what they should.' },
+  { icon: 'cap', title: "L'élève d'abord", text: 'Chaque écran aide les élèves à trouver, suivre et terminer leurs cours.' },
+  { icon: 'users', title: 'Pensé pour les familles', text: "Les parents suivent l'apprentissage de leurs enfants sans dépendre de l'administration." },
+  { icon: 'shield', title: 'Sécurisé par rôle', text: 'Chacun voit et modifie uniquement ce qui le concerne, selon son rôle.' },
 ];
 
 export default function About() {
@@ -14,9 +14,9 @@ export default function About() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <div className="text-center">
-        <h1 className="text-4xl font-bold text-slate-900">About EduSystem</h1>
+        <h1 className="text-4xl font-bold text-slate-900">À propos d'Academia</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-          EduSystem is an education management platform that brings courses, enrollments and progress tracking together for students, parents and administrators.
+          Academia est une plateforme de gestion scolaire qui réunit les cours, les inscriptions et le suivi de la progression pour les élèves, les parents, les enseignants et les administrateurs.
         </p>
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -29,7 +29,7 @@ export default function About() {
         ))}
       </div>
       <div className="mt-12 text-center">
-        <LinkButton to={isAuthenticated ? '/dashboard' : '/register'} className="px-6 py-3 text-base">{isAuthenticated ? 'Go to dashboard' : 'Join EduSystem'}</LinkButton>
+        <LinkButton to={isAuthenticated ? '/dashboard' : '/register'} className="px-6 py-3 text-base">{isAuthenticated ? 'Mon tableau de bord' : 'Rejoindre Academia'}</LinkButton>
       </div>
     </div>
   );

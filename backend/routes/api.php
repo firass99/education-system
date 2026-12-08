@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EnrollmentController;
 use App\Http\Controllers\Api\UserController;
+use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -45,6 +46,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('users/{user}', [UserController::class, 'update']);
 
     Route::middleware('role:admin')->group(function () {
+        // Every role (the public auth/roles endpoint only lists the self-registration ones)
+        Route::get('roles', fn () => Role::orderBy('id')->get());
+
         Route::get('users',            [UserController::class, 'index']);
         Route::post('users',           [UserController::class, 'store']);
         Route::delete('users/{user}',  [UserController::class, 'destroy']);

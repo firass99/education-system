@@ -1,6 +1,6 @@
 # Database Architecture
 
-The Education System uses **SQLite** with Laravel Eloquent ORM. Below is the complete schema design and relationship mapping.
+Academia uses **SQLite** with Laravel Eloquent ORM. Below is the complete schema design and relationship mapping.
 
 ## ER Diagram Structure
 

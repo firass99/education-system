@@ -17,7 +17,7 @@ class CourseController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Course::with(['category', 'instructor'])
+        $query = Course::with(['category', 'instructor:id,name'])
             ->withCount(['enrollments' => fn($q) => $q->where('status', 'active')]);
 
         // Only admin sees unpublished courses
@@ -52,7 +52,7 @@ class CourseController extends Controller
             'title'          => 'required|string|max:255',
             'description'    => 'nullable|string',
             'category_id'    => 'required|exists:course_categories,id',
-            'instructor_id'  => ['required', Rule::exists('users', 'id')->where('role_id', $this->adminRoleId())],
+            'instructor_id'  => ['required', Rule::exists('users', 'id')->where('role_id', $this->teacherRoleId())],
             'level'          => 'required|in:beginner,intermediate,advanced',
             'price'          => 'required|numeric|min:0',
             'duration_hours' => 'nullable|integer|min:1',
@@ -83,10 +83,10 @@ class CourseController extends Controller
         $viewer = $this->viewer($request);
 
         if (! $course->is_published && ! $viewer?->isAdmin()) {
-            return response()->json(['message' => 'Course not found.'], 404);
+            return response()->json(['message' => 'Cours introuvable.'], 404);
         }
 
-        $course->load(['category', 'instructor'])
+        $course->load(['category', 'instructor:id,name'])
                ->loadCount(['enrollments' => fn($q) => $q->where('status', 'active')]);
 
         // Include enrollment status when a student is viewing
@@ -109,7 +109,7 @@ class CourseController extends Controller
             'title'          => 'sometimes|required|string|max:255',
             'description'    => 'nullable|string',
             'category_id'    => 'sometimes|required|exists:course_categories,id',
-            'instructor_id'  => ['sometimes', 'required', Rule::exists('users', 'id')->where('role_id', $this->adminRoleId())],
+            'instructor_id'  => ['sometimes', 'required', Rule::exists('users', 'id')->where('role_id', $this->teacherRoleId())],
             'level'          => 'sometimes|required|in:beginner,intermediate,advanced',
             'price'          => 'sometimes|required|numeric|min:0',
             'duration_hours' => 'nullable|integer|min:1',
@@ -140,8 +140,13 @@ class CourseController extends Controller
     {
         $course->delete();
 
-        return response()->json(['message' => 'Course deleted.']);
+        return response()->json(['message' => 'Cours supprimé.']);
     }
+
+    /*
+     * Public listings only expose the instructor's id and name: the full user
+     * row (email, phone, address, date of birth) must never reach anonymous visitors.
+     */
 
     /** Resolve the user from an optional bearer token on public routes. */
     private function viewer(Request $request)
@@ -149,8 +154,9 @@ class CourseController extends Controller
         return $request->user('sanctum')?->loadMissing('role');
     }
 
-    private function adminRoleId()
+    /** Courses are taught by teacher accounts, never by administrators. */
+    private function teacherRoleId()
     {
-        return Role::where('name', 'admin')->value('id');
+        return Role::where('name', 'teacher')->value('id');
     }
 }

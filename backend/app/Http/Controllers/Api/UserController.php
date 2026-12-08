@@ -94,7 +94,7 @@ class UserController extends Controller
             unset($validated['role_id'], $validated['parent_id']);
         } elseif (isset($validated['role_id']) && $authUser->id === $user->id
             && $validated['role_id'] != $user->role_id) {
-            return response()->json(['message' => 'You cannot change your own role.'], 422);
+            return response()->json(['message' => 'Vous ne pouvez pas modifier votre propre rôle.'], 422);
         }
 
         if (isset($validated['password'])) {
@@ -114,11 +114,11 @@ class UserController extends Controller
     public function destroy(Request $request, User $user)
     {
         if ($request->user()->id === $user->id) {
-            return response()->json(['message' => 'You cannot delete your own account.'], 422);
+            return response()->json(['message' => 'Vous ne pouvez pas supprimer votre propre compte.'], 422);
         }
 
         $user->delete();
 
-        return response()->json(['message' => 'User deleted.']);
+        return response()->json(['message' => 'Utilisateur supprimé.']);
     }
 }

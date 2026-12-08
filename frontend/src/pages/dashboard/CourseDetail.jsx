@@ -5,7 +5,7 @@ import { courseService, enrollmentService } from '../../services';
 import { useAuth } from '../../context/AuthContext';
 import useFetch from '../../hooks/useFetch';
 import { CourseOverview, formatPrice } from '../../components/catalog';
-import { Badge, Button, Card, ConfirmModal, EmptyState, LinkButton, PageLoader, ProgressBar, statusColor } from '../../components/ui';
+import { Button, Card, ConfirmModal, EmptyState, LinkButton, PageLoader, ProgressBar, StatusBadge } from '../../components/ui';
 
 /** Dashboard course page: enroll (students), edit/delete (admins). */
 function CourseDetail() {
@@ -17,8 +17,8 @@ function CourseDetail() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (loading && !course) return <PageLoader text="Loading course..." />;
-  if (!course) return <EmptyState title="Course not found" action={<Link to="/dashboard/courses" className="text-brand-700 hover:underline">Back to courses</Link>} />;
+  if (loading && !course) return <PageLoader text="Chargement du cours..." />;
+  if (!course) return <EmptyState title="Cours introuvable" action={<Link to="/dashboard/courses" className="text-brand-700 hover:underline">Retour aux cours</Link>} />;
 
   const enrollment = course.enrollment;
   const canEnroll = isStudent() && !enrollment && course.is_published;
@@ -28,7 +28,7 @@ function CourseDetail() {
     setEnrolling(true);
     try {
       await enrollmentService.enroll(course.id);
-      toast.success('You are now enrolled in this course!');
+      toast.success('Vous êtes maintenant inscrit à ce cours !');
       reload();
     } catch (e) { /* toast shown by interceptor */ } finally { setEnrolling(false); }
   };
@@ -37,7 +37,7 @@ function CourseDetail() {
     setDeleting(true);
     try {
       await courseService.delete(course.id);
-      toast.success('Course deleted.');
+      toast.success('Cours supprimé.');
       navigate('/dashboard/courses');
     } catch (e) { setDeleting(false); setConfirmDelete(false); }
   };
@@ -45,35 +45,35 @@ function CourseDetail() {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <Link to="/dashboard/courses" className="text-sm text-slate-600 hover:text-brand-700">← Back to courses</Link>
+        <Link to="/dashboard/courses" className="text-sm text-slate-600 hover:text-brand-700">← Retour aux cours</Link>
         {isAdmin() && (
           <div className="flex gap-2">
-            <LinkButton to={`/dashboard/courses/${course.id}/edit`} variant="secondary">Edit</LinkButton>
-            <Button variant="danger" onClick={() => setConfirmDelete(true)}>Delete</Button>
+            <LinkButton to={`/dashboard/courses/${course.id}/edit`} variant="secondary">Modifier</LinkButton>
+            <Button variant="danger" onClick={() => setConfirmDelete(true)}>Supprimer</Button>
           </div>
         )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <CourseOverview course={course} extraBadges={enrollment && <Badge color={statusColor[enrollment.status]}>{enrollment.status}</Badge>}>
+        <CourseOverview course={course} extraBadges={enrollment && <StatusBadge status={enrollment.status} />}>
           {enrollment && (
             <div className="mt-6 rounded-lg bg-slate-50 p-4">
-              <h3 className="font-semibold">Your progress</h3>
+              <h3 className="font-semibold">Votre progression</h3>
               <div className="mt-2"><ProgressBar value={enrollment.progress} /></div>
-              <p className="mt-1 text-sm text-slate-600">{enrollment.progress}% complete</p>
-              {enrollment.grade != null && <p className="mt-1 text-sm">Grade: <strong>{enrollment.grade}%</strong></p>}
+              <p className="mt-1 text-sm text-slate-600">{enrollment.progress} % terminé</p>
+              {enrollment.grade != null && <p className="mt-1 text-sm">Note : <strong>{enrollment.grade} %</strong></p>}
             </div>
           )}
         </CourseOverview>
 
         <Card className="h-fit">
-          <p className="text-sm text-slate-500">Price</p>
+          <p className="text-sm text-slate-500">Prix</p>
           <p className="text-3xl font-bold">{formatPrice(course.price)}</p>
           <div className="mt-4 space-y-3">
-            {canEnroll && <Button className="w-full" loading={enrolling} disabled={!!full} onClick={enroll}>{full ? 'Course full' : 'Enroll now'}</Button>}
-            {enrollment && <LinkButton to="/dashboard/enrollments" variant="secondary" className="w-full">View my enrollments</LinkButton>}
+            {canEnroll && <Button className="w-full" loading={enrolling} disabled={!!full} onClick={enroll}>{full ? 'Cours complet' : "S'inscrire"}</Button>}
+            {enrollment && <LinkButton to="/dashboard/enrollments" variant="secondary" className="w-full">Voir mes inscriptions</LinkButton>}
             {!canEnroll && !enrollment && !isAdmin() && (
-              <p className="text-sm text-slate-500">{isStudent() ? 'This course is not open for enrollment.' : 'Only student accounts can enroll in courses.'}</p>
+              <p className="text-sm text-slate-500">{isStudent() ? "Ce cours n'est pas ouvert aux inscriptions." : 'Seuls les comptes élèves peuvent s’inscrire aux cours.'}</p>
             )}
           </div>
         </Card>
@@ -81,9 +81,9 @@ function CourseDetail() {
 
       <ConfirmModal
         open={confirmDelete}
-        title="Delete course"
-        message={`Delete "${course.title}"? This will also remove its enrollments and cannot be undone.`}
-        confirmText="Delete"
+        title="Supprimer le cours"
+        message={`Supprimer « ${course.title} » ? Ses inscriptions seront aussi supprimées. Cette action est irréversible.`}
+        confirmText="Supprimer"
         loading={deleting}
         onConfirm={remove}
         onClose={() => setConfirmDelete(false)}

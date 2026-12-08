@@ -24,7 +24,7 @@ function Categories() {
     try {
       const { id, ...payload } = form;
       if (id) await categoryService.update(id, payload); else await categoryService.create(payload);
-      toast.success(id ? 'Category updated.' : 'Category created.');
+      toast.success(id ? 'Catégorie mise à jour.' : 'Catégorie créée.');
       setForm(null);
       reload();
     } catch (err) {
@@ -37,7 +37,7 @@ function Categories() {
     setBusy(true);
     try {
       await categoryService.delete(deleting.id);
-      toast.success('Category deleted.');
+      toast.success('Catégorie supprimée.');
       setDeleting(null);
       reload();
     } catch (e) { /* interceptor toast */ } finally { setBusy(false); }
@@ -46,11 +46,11 @@ function Categories() {
   return (
     <div>
       <PageHeader
-        title="Categories"
-        subtitle="Browse courses by topic"
-        actions={isAdmin() && <Button onClick={() => { setErrors({}); setForm(blank); }}>+ New category</Button>}
+        title="Catégories"
+        subtitle="Parcourez les cours par matière"
+        actions={isAdmin() && <Button onClick={() => { setErrors({}); setForm(blank); }}>+ Nouvelle catégorie</Button>}
       />
-      {(data || []).length === 0 ? <EmptyState title="No categories yet" /> : (
+      {(data || []).length === 0 ? <EmptyState title="Aucune catégorie pour le moment" /> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((c) => (
             <Card key={c.id}>
@@ -58,13 +58,13 @@ function Categories() {
                 <h3 className="font-semibold text-slate-900">{c.name}</h3>
                 {!c.is_active && <Badge color="amber">Inactive</Badge>}
               </div>
-              <p className="mt-1 line-clamp-2 text-sm text-slate-600">{c.description || 'No description.'}</p>
+              <p className="mt-1 line-clamp-2 text-sm text-slate-600">{c.description || 'Aucune description.'}</p>
               <div className="mt-4 flex items-center justify-between text-sm">
-                <Link to={`/dashboard/courses?category_id=${c.id}`} className="font-medium text-brand-700 hover:underline">{c.courses_count} courses</Link>
+                <Link to={`/dashboard/courses?category_id=${c.id}`} className="font-medium text-brand-700 hover:underline">{c.courses_count} cours</Link>
                 {isAdmin() && (
                   <span className="flex gap-1">
-                    <Button variant="ghost" onClick={() => { setErrors({}); setForm({ id: c.id, name: c.name, description: c.description || '', is_active: !!c.is_active }); }}>Edit</Button>
-                    <Button variant="ghost" className="text-red-600" onClick={() => setDeleting(c)}>Delete</Button>
+                    <Button variant="ghost" onClick={() => { setErrors({}); setForm({ id: c.id, name: c.name, description: c.description || '', is_active: !!c.is_active }); }}>Modifier</Button>
+                    <Button variant="ghost" className="text-red-600" onClick={() => setDeleting(c)}>Supprimer</Button>
                   </span>
                 )}
               </div>
@@ -75,13 +75,13 @@ function Categories() {
 
       <Modal
         open={!!form}
-        title={form?.id ? 'Edit category' : 'New category'}
+        title={form?.id ? 'Modifier la catégorie' : 'Nouvelle catégorie'}
         onClose={() => setForm(null)}
-        footer={<><Button variant="secondary" onClick={() => setForm(null)}>Cancel</Button><Button loading={busy} onClick={save}>Save</Button></>}
+        footer={<><Button variant="secondary" onClick={() => setForm(null)}>Annuler</Button><Button loading={busy} onClick={save}>Enregistrer</Button></>}
       >
         {form && (
           <div className="space-y-4">
-            <Field label="Name" error={errors.name}>
+            <Field label="Nom" error={errors.name}>
               <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             </Field>
             <Field label="Description" error={errors.description}>
@@ -96,9 +96,9 @@ function Categories() {
 
       <ConfirmModal
         open={!!deleting}
-        title="Delete category"
-        message={`Delete "${deleting?.name}"?`}
-        confirmText="Delete"
+        title="Supprimer la catégorie"
+        message={`Supprimer « ${deleting?.name} » ?`}
+        confirmText="Supprimer"
         loading={busy}
         onConfirm={remove}
         onClose={() => setDeleting(null)}

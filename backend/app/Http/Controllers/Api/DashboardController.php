@@ -22,7 +22,8 @@ class DashboardController extends Controller
             'admin'   => $this->adminStats(),
             'student' => $this->studentStats($user),
             'parent'  => $this->parentStats($user),
-            default   => response()->json(['message' => 'No dashboard available.'], 403),
+            'teacher' => $this->teacherStats($user),
+            default   => response()->json(['message' => 'Aucun tableau de bord disponible.'], 403),
         };
     }
 
@@ -61,6 +62,35 @@ class DashboardController extends Controller
             'average_progress' => $enrollments->whereIn('status', ['active'])->avg('progress') ?? 0,
             'average_grade'    => $enrollments->whereNotNull('grade')->avg('grade') ?? 0,
             'enrollments'      => $enrollments,
+        ]);
+    }
+
+    private function teacherStats(User $user): \Illuminate\Http\JsonResponse
+    {
+        $courses = Course::where('instructor_id', $user->id)
+            ->with('category')
+            ->withCount([
+                'enrollments as active_count'    => fn($q) => $q->where('status', 'active'),
+                'enrollments as completed_count' => fn($q) => $q->where('status', 'completed'),
+            ])
+            ->orderBy('title')
+            ->get();
+
+        $enrollments = Enrollment::whereIn('course_id', $courses->pluck('id'))
+            ->with(['student', 'course'])
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'total_courses'      => $courses->count(),
+            'published_courses'  => $courses->where('is_published', true)->count(),
+            'total_students'     => $enrollments->where('status', '!=', 'dropped')->pluck('student_id')->unique()->count(),
+            'active_enrollments' => $enrollments->where('status', 'active')->count(),
+            'completed'          => $enrollments->where('status', 'completed')->count(),
+            'average_progress'   => $enrollments->where('status', 'active')->avg('progress') ?? 0,
+            'average_grade'      => $enrollments->whereNotNull('grade')->avg('grade') ?? 0,
+            'courses'            => $courses,
+            'recent_enrollments' => $enrollments->take(8)->values(),
         ]);
     }
 

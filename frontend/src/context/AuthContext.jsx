@@ -51,6 +51,7 @@ export const AuthProvider = ({ children }) => {
   const isAdmin = () => user?.role?.name === 'admin';
   const isStudent = () => user?.role?.name === 'student';
   const isParent = () => user?.role?.name === 'parent';
+  const isTeacher = () => user?.role?.name === 'teacher';
   const hasRole = (...roles) => roles.includes(user?.role?.name);
 
   const value = {
@@ -62,6 +63,7 @@ export const AuthProvider = ({ children }) => {
     isAdmin,
     isStudent,
     isParent,
+    isTeacher,
     hasRole,
     isAuthenticated: !!user,
     loading,

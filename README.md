@@ -1,4 +1,4 @@
-# Education System - Laravel + React
+# Academia - Laravel + React
 
 A complete education management system with role-based access control (Admin, Student, Parent), course management, and enrollment tracking.
 
@@ -100,6 +100,7 @@ The system comes pre-seeded with the following test accounts:
 | Admin   | admin@school.com   | password |
 | Student | student@school.com | password |
 | Parent  | parent@school.com  | password |
+| Teacher | teacher@school.com | password |
 
 ## API Endpoints
 

@@ -5,7 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 import { navForRole } from "../../config/navigation";
 import Logo from "../Logo";
 import Icon from "../icons";
-import { Avatar } from "../ui";
+import { Avatar, roleLabel } from "../ui";
 
 function SidebarContent({ onNavigate }) {
   const { user, logout } = useAuth();
@@ -14,7 +14,7 @@ function SidebarContent({ onNavigate }) {
 
   const handleLogout = async () => {
     await logout();
-    toast.success("Logged out successfully.");
+    toast.success("Vous êtes déconnecté.");
     navigate("/login", { replace: true });
   };
 
@@ -33,7 +33,7 @@ function SidebarContent({ onNavigate }) {
 
       <nav
         className="flex-1 space-y-6 overflow-y-auto px-3 py-2"
-        aria-label="Dashboard"
+        aria-label="Tableau de bord"
       >
         {navForRole(role).map((group) => (
           <div key={group.heading}>
@@ -66,13 +66,13 @@ function SidebarContent({ onNavigate }) {
             <p className="truncate text-sm font-medium text-white">
               {user?.name}
             </p>
-            <p className="truncate text-xs capitalize text-slate-400">{role}</p>
+            <p className="truncate text-xs text-slate-400">{roleLabel[role] || role}</p>
           </div>
           <button
             onClick={handleLogout}
             className="rounded-md p-2 text-slate-400 hover:bg-white/10 hover:text-white"
-            aria-label="Log out"
-            title="Log out"
+            aria-label="Se déconnecter"
+            title="Se déconnecter"
           >
             <Icon name="logout" className="h-5 w-5" />
           </button>
@@ -125,14 +125,14 @@ export default function DashboardLayout() {
           <button
             className="rounded-md p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label="Ouvrir le menu"
           >
             <Icon name="menu" className="h-6 w-6" />
           </button>
           <p className="hidden text-sm text-slate-500 lg:block">
-            Signed in as{" "}
-            <span className="font-medium capitalize text-slate-800">
-              {user?.role?.name}
+            Connecté en tant que{" "}
+            <span className="font-medium text-slate-800">
+              {roleLabel[user?.role?.name] || user?.role?.name}
             </span>
           </p>
           <NavLink

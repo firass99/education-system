@@ -59,7 +59,7 @@ class CourseCategoryController extends Controller
     {
         $courseCategory->delete();
 
-        return response()->json(['message' => 'Category deleted.']);
+        return response()->json(['message' => 'Catégorie supprimée.']);
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId = null): string

@@ -2,41 +2,42 @@
 export const ROLES = {
   admin: ['admin'],
   parent: ['parent'],
-  enrollments: ['admin', 'student', 'parent'],
+  teacher: ['teacher'],
+  enrollments: ['admin', 'student', 'parent', 'teacher'],
 };
 
 /** Single source of truth for role-aware navigation. `roles` omitted = every authenticated user. */
 export const dashboardNav = [
   {
-    heading: 'Main',
+    heading: 'Principal',
     items: [
-      { to: '/dashboard', label: 'Overview', icon: 'squares', end: true },
-      { to: '/dashboard/courses', label: 'Courses', icon: 'book' },
-      { to: '/dashboard/categories', label: 'Categories', icon: 'tag' },
-      { to: '/dashboard/enrollments', label: 'Enrollments', icon: 'list', roles: ROLES.enrollments },
-      { to: '/dashboard/children', label: 'My children', icon: 'users', roles: ROLES.parent },
+      { to: '/dashboard', label: "Vue d'ensemble", icon: 'squares', end: true },
+      { to: '/dashboard/courses', label: 'Cours', icon: 'book' },
+      { to: '/dashboard/categories', label: 'Catégories', icon: 'tag' },
+      { to: '/dashboard/enrollments', label: 'Inscriptions', icon: 'list', roles: ROLES.enrollments },
+      { to: '/dashboard/children', label: 'Mes enfants', icon: 'users', roles: ROLES.parent },
     ],
   },
   {
     heading: 'Administration',
     roles: ROLES.admin,
     items: [
-      { to: '/dashboard/users', label: 'Users', icon: 'users', roles: ROLES.admin },
+      { to: '/dashboard/users', label: 'Utilisateurs', icon: 'users', roles: ROLES.admin },
     ],
   },
   {
-    heading: 'Account',
+    heading: 'Compte',
     items: [
-      { to: '/dashboard/profile', label: 'Profile', icon: 'user' },
+      { to: '/dashboard/profile', label: 'Profil', icon: 'user' },
     ],
   },
 ];
 
 export const publicNav = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/courses', label: 'Courses' },
-  { to: '/categories', label: 'Categories' },
-  { to: '/about', label: 'About' },
+  { to: '/', label: 'Accueil', end: true },
+  { to: '/courses', label: 'Cours' },
+  { to: '/categories', label: 'Catégories' },
+  { to: '/about', label: 'À propos' },
 ];
 
 export const canSee = (entry, role) => !entry.roles || entry.roles.includes(role);

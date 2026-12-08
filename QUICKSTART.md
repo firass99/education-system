@@ -1,4 +1,4 @@
-# Quick Start Guide - Education System
+# Quick Start Guide - Academia
 
 ## ✅ System Status
 
@@ -16,6 +16,7 @@ Both servers are currently running:
 | **Admin** | admin@school.com | password |
 | **Student** | student@school.com | password |
 | **Parent** | parent@school.com | password |
+| **Teacher** | teacher@school.com | password |
 
 ## 📝 What to Try First
 
@@ -42,12 +43,14 @@ Both servers are currently running:
 
 ## 🗂️ Pre-loaded Data
 
-The system comes with:
-- **3 Roles**: Admin, Student, Parent
-- **4 Users**: 1 Admin, 2 Students, 1 Parent (linked)
-- **6 Categories**: Mathematics, Science, Languages, Computer Science, Arts & Music, Social Studies
-- **9 Courses**: Various courses across all categories
-- **3 Enrollments**: Sample enrollments with different statuses
+`php artisan migrate:fresh --seed` loads deterministic French demo data (same result on every run):
+- **4 Roles**: Admin, Teacher, Student, Parent
+- **1 Admin** and **6 Teachers**, each owning the courses of their subject
+- **7 Parents** with **11 linked children**, plus **106 independent learners** (117 students in total)
+- **8 Categories** and **22 Courses** (20 published, 2 drafts), with real photos, prices and capacities
+- **~400 Enrollments** spread over six months (active, completed with grades, dropped); free and beginner courses are the most popular, and no course exceeds its capacity
+
+All demo accounts use the password `password`.
 
 ## 📱 Key Features to Explore
 
@@ -109,4 +112,4 @@ php artisan migrate:fresh --seed
 
 ---
 
-Enjoy using the Education System! 🎓
+Enjoy using Academia! 🎓

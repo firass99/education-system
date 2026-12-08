@@ -16,7 +16,7 @@ export function Button({ variant = 'primary', loading = false, className, childr
     <button
       disabled={disabled || loading}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         className
       )}
@@ -37,7 +37,7 @@ export function Spinner({ className = 'h-6 w-6' }) {
   );
 }
 
-export function PageLoader({ text = 'Loading...' }) {
+export function PageLoader({ text = 'Chargement...' }) {
   return (
     <div className="flex items-center justify-center gap-3 py-24 text-slate-500">
       <Spinner className="h-6 w-6 text-brand-600" /> {text}
@@ -46,7 +46,7 @@ export function PageLoader({ text = 'Loading...' }) {
 }
 
 export function Card({ className, children }) {
-  return <div className={cx('rounded-xl border border-slate-200 bg-white p-5 shadow-sm', className)}>{children}</div>;
+  return <div className={cx('rounded-lg border border-slate-200 bg-white p-5 shadow-sm', className)}>{children}</div>;
 }
 
 export function PageHeader({ title, subtitle, actions }) {
@@ -91,6 +91,20 @@ export function Badge({ color = 'gray', children }) {
 
 export const levelColor = { beginner: 'green', intermediate: 'amber', advanced: 'red' };
 export const statusColor = { active: 'blue', completed: 'green', dropped: 'gray' };
+export const roleColor = { admin: 'purple', teacher: 'amber', student: 'blue', parent: 'green' };
+
+/** French display labels for the API's enum values. */
+export const levelLabel = { beginner: 'Débutant', intermediate: 'Intermédiaire', advanced: 'Avancé' };
+export const statusLabel = { active: 'En cours', completed: 'Terminé', dropped: 'Abandonné' };
+export const roleLabel = { admin: 'Administrateur', teacher: 'Enseignant', student: 'Élève', parent: 'Parent' };
+
+export const formatDate = (d) => (d ? new Date(d).toLocaleDateString('fr-FR') : '-');
+export const formatPrice = (price) =>
+  Number(price) > 0 ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(Number(price)) : 'Gratuit';
+
+export const LevelBadge = ({ level }) => <Badge color={levelColor[level]}>{levelLabel[level] || level}</Badge>;
+export const StatusBadge = ({ status }) => <Badge color={statusColor[status]}>{statusLabel[status] || status}</Badge>;
+export const RoleBadge = ({ role }) => <Badge color={roleColor[role]}>{roleLabel[role] || role}</Badge>;
 
 export function ProgressBar({ value = 0 }) {
   const v = Math.max(0, Math.min(100, Number(value) || 0));
@@ -133,7 +147,7 @@ export function EmptyState({ title, text, action }) {
   );
 }
 
-export function Table({ columns, rows, rowKey = 'id', empty = 'No data' }) {
+export function Table({ columns, rows, rowKey = 'id', empty = 'Aucune donnée' }) {
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full divide-y divide-slate-200 text-sm">
@@ -181,7 +195,7 @@ export function Modal({ open, title, onClose, children, footer }) {
   );
 }
 
-export function ConfirmModal({ open, title = 'Are you sure?', message, confirmText = 'Confirm', loading, onConfirm, onClose }) {
+export function ConfirmModal({ open, title = 'Êtes-vous sûr ?', message, confirmText = 'Confirmer', loading, onConfirm, onClose }) {
   return (
     <Modal
       open={open}
@@ -189,7 +203,7 @@ export function ConfirmModal({ open, title = 'Are you sure?', message, confirmTe
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button variant="secondary" onClick={onClose}>Annuler</Button>
           <Button variant="danger" loading={loading} onClick={onConfirm}>{confirmText}</Button>
         </>
       }
@@ -201,7 +215,7 @@ export function ConfirmModal({ open, title = 'Are you sure?', message, confirmTe
 
 export function LinkButton({ to, as, variant = 'primary', className, children, ...props }) {
   const classes = cx(
-    'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2',
+    'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2',
     variants[variant],
     className
   );

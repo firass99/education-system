@@ -154,6 +154,12 @@ export const userService = {
     return response.data;
   },
 
+  /** All roles, admin only. */
+  async getRoles() {
+    const response = await api.get('/roles');
+    return response.data;
+  },
+
   async getById(id) {
     const response = await api.get(`/users/${id}`);
     return response.data;

@@ -25,6 +25,9 @@ class EnrollmentController extends Controller
         } elseif ($user->isParent()) {
             $childIds = $user->children()->pluck('id');
             $query->whereIn('student_id', $childIds);
+        } elseif ($user->isTeacher()) {
+            // Teachers see who is enrolled in the courses they teach
+            $query->whereHas('course', fn($q) => $q->where('instructor_id', $user->id));
         } else {
             abort(403);
         }
@@ -54,11 +57,11 @@ class EnrollmentController extends Controller
         $course = Course::findOrFail($validated['course_id']);
 
         if (! $course->is_published) {
-            return response()->json(['message' => 'This course is not available for enrollment.'], 422);
+            return response()->json(['message' => "Ce cours n'est pas ouvert aux inscriptions."], 422);
         }
 
         if ($course->isFull()) {
-            return response()->json(['message' => 'This course has reached its maximum capacity.'], 422);
+            return response()->json(['message' => 'Ce cours a atteint sa capacité maximale.'], 422);
         }
 
         $existing = Enrollment::where('student_id', $studentId)
@@ -66,7 +69,7 @@ class EnrollmentController extends Controller
             ->first();
 
         if ($existing && $existing->status !== 'dropped') {
-            return response()->json(['message' => 'Already enrolled in this course.'], 422);
+            return response()->json(['message' => 'Vous êtes déjà inscrit à ce cours.'], 422);
         }
 
         if ($existing) {
@@ -111,7 +114,7 @@ class EnrollmentController extends Controller
         $this->authorizeAccess($request, $enrollment);
 
         if (! $request->user()->isAdmin()) {
-            abort(403, 'Only administrators can update progress or grades.');
+            abort(403, 'Seuls les administrateurs peuvent modifier la progression ou les notes.');
         }
 
         $validated = $request->validate([
@@ -140,12 +143,12 @@ class EnrollmentController extends Controller
         $this->authorizeAccess($request, $enrollment);
 
         if ($request->user()->isParent()) {
-            abort(403, 'Parents cannot drop enrollments.');
+            abort(403, 'Les parents ne peuvent pas annuler une inscription.');
         }
 
         $enrollment->update(['status' => 'dropped']);
 
-        return response()->json(['message' => 'Enrollment dropped.']);
+        return response()->json(['message' => 'Inscription annulée.']);
     }
 
     private function authorizeAccess(Request $request, Enrollment $enrollment): void
@@ -167,6 +170,6 @@ class EnrollmentController extends Controller
             }
         }
 
-        abort(403, 'Access denied.');
+        abort(403, 'Accès refusé.');
     }
 }

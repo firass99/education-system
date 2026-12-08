@@ -77,7 +77,7 @@ export function DonutChart({ data, centerLabel = 'Total', size = 168 }) {
 }
 
 /** Horizontal bars: good for ranked / labelled categories with long names. */
-export function BarList({ data, max, format = (v) => v, color = chartColors.primary, empty = 'No data yet' }) {
+export function BarList({ data, max, format = (v) => v, color = chartColors.primary, empty = 'Aucune donnée pour le moment' }) {
   if (!data.length) return <p className="py-6 text-center text-sm text-slate-500">{empty}</p>;
   const top = max ?? Math.max(...data.map((d) => d.value), 1);
   return (
@@ -98,7 +98,7 @@ export function BarList({ data, max, format = (v) => v, color = chartColors.prim
 }
 
 /** Area/line trend with hover crosshair + tooltip. */
-export function TrendChart({ data, color = chartColors.primary, height = 220, empty = 'No data yet' }) {
+export function TrendChart({ data, color = chartColors.primary, height = 220, empty = 'Aucune donnée pour le moment' }) {
   const [hover, setHover] = useState(null);
   if (!data.length) return <p className="py-10 text-center text-sm text-slate-500">{empty}</p>;
 
@@ -117,7 +117,7 @@ export function TrendChart({ data, color = chartColors.primary, height = 220, em
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Trend chart" onMouseLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Graphique d'évolution" onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#e2e8f0" strokeWidth="1" />
@@ -156,7 +156,7 @@ export function TrendChart({ data, color = chartColors.primary, height = 220, em
 }
 
 /** Vertical columns, e.g. progress per course. */
-export function ColumnChart({ data, max = 100, format = (v) => `${v}%`, color = chartColors.primary, empty = 'No data yet' }) {
+export function ColumnChart({ data, max = 100, format = (v) => `${v} %`, color = chartColors.primary, empty = 'Aucune donnée pour le moment' }) {
   const [hover, setHover] = useState(null);
   if (!data.length) return <p className="py-10 text-center text-sm text-slate-500">{empty}</p>;
   return (

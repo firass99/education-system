@@ -78,4 +78,9 @@ class User extends Authenticatable
     {
         return $this->role && $this->role->name === 'parent';
     }
+
+    public function isTeacher()
+    {
+        return $this->role && $this->role->name === 'teacher';
+    }
 }

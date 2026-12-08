@@ -7,7 +7,7 @@ function Courses() {
   const catalog = useCourseCatalog({ publicView: true });
   return (
     <div>
-      <PageHeader title="Courses" subtitle="Find the right course for you" />
+      <PageHeader title="Cours" subtitle="Trouvez le cours qui vous correspond" />
       <CourseFilterBar {...catalog} />
       <CourseGrid courses={catalog.courses} loading={catalog.loading} linkTo={(c) => `/courses/${c.id}`} />
     </div>
